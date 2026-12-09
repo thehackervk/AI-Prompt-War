@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evently AI — Plan your event</title>
+<style>
+:root{--n:#111329;--v:#7958e8;--ink:#202039;--muted:#6d7084;--line:#e9e7f1;--soft:#f7f6fb}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial;color:var(--ink);background:#fff}
+button,input,select,textarea{font:inherit}.wrap{max-width:1050px;width:calc(100% - 32px);margin:auto}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{font-size:21px;font-weight:850}.logo span{color:var(--v)}.nav a{margin-left:20px;color:#555;text-decoration:none;font-size:13px}
+.hero{background:radial-gradient(ellipse at 85% 20%,#3b326e,transparent 45%),linear-gradient(120deg,#111329,#25204b);color:white;padding:55px 0}
+.kicker{font-size:10px;letter-spacing:1.2px;color:#a995ff;font-weight:850}.hero h1{font-size:clamp(38px,5vw,57px);line-height:1.05;letter-spacing:-2px;margin:13px 0}
+.hero p{color:#d1cfe0;max-width:680px;line-height:1.6}.section{padding:42px 0 70px}.head{text-align:center;max-width:680px;margin:0 auto 25px}
+.head h2{font-size:30px;margin:8px 0}.head p,.muted{color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{border:1px solid var(--line);border-radius:17px;overflow:hidden;cursor:pointer;background:#fff;transition:.18s}
+.card:hover,.card.active{border-color:#947bed;box-shadow:0 10px 28px #4b369b19;transform:translateY(-2px)}
+.card .art{height:115px;display:grid;place-items:center;font-size:42px;background:linear-gradient(135deg,#f1edff,#e8e4f7)}
+.card div.copy{padding:14px}.card h3{font-size:15px;margin:0 0 5px}.card p{font-size:11px;color:var(--muted);margin:0}.card b{display:block;color:var(--v);font-size:11px;margin-top:12px}
+.panel{border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 12px 35px #1713290b}.hidden{display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid #dedbe9;border-radius:10px;background:white}
+.wide{grid-column:1/-1}.btn{border:0;border-radius:10px;padding:12px 17px;font-weight:750;cursor:pointer}
+.primary{background:linear-gradient(120deg,#8969f0,#6849d5);color:#fff}.secondary{background:#f1edff;color:#6148c0}.outline{background:white;border:1px solid var(--line)}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px}.note{background:#f4f1ff;padding:12px;border-radius:10px;color:#5c4ba0;font-size:12px;margin-top:16px}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.item{border:1px solid var(--line);border-radius:13px;padding:15px;margin-top:10px}
+.item h4{margin:0 0 7px}.item p{font-size:13px;line-height:1.5;margin:5px 0}.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#f1edff;color:#6148c0;font-size:10px;font-weight:700}
+.chat{border:1px solid var(--line);border-radius:15px;overflow:hidden}.chathead{padding:13px;border-bottom:1px solid var(--line);font-weight:800}
+.messages{height:220px;overflow:auto;padding:13px;display:flex;flex-direction:column;gap:9px}.bubble{padding:10px 12px;border-radius:12px;max-width:90%;font-size:12px;background:#f1eff8;white-space:pre-wrap}
+.bubble.user{align-self:flex-end;background:#7254dc;color:white}.bubble.ai{align-self:flex-start}.chatform{display:flex;padding:10px;border-top:1px solid var(--line);gap:8px}
+.chatform input{flex:1;min-width:0;padding:10px;border:1px solid var(--line);border-radius:9px}
+.floating{position:fixed;right:20px;bottom:20px;border:0;border-radius:40px;background:#171831;color:white;padding:14px 18px;box-shadow:0 8px 25px #0003;cursor:pointer}
+.small{font-size:10px;color:var(--muted);margin-top:10px}.status{font-size:12px;margin-top:12px;color:#5c4ba0}.budget-row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:9px 0;font-size:13px}
+@media(max-width:800px){.cards{grid-template-columns:1fr 1fr}}@media(max-width:600px){.cards,.grid,.results{grid-template-columns:1fr}.wide{grid-column:auto}.actions{flex-direction:column-reverse}.actions button{width:100%}.nav a{display:none}.hero{padding:42px 0}}
+</style></head>
+<body>
+<header class="nav wrap"><div class="logo">✦ Evently <span>AI</span></div><nav><a href="#choose">Choose event</a><a href="#how">How it works</a><a href="#" onclick="openChat();return false">Ask AI</a></nav></header>
+<section class="hero"><div class="wrap"><div class="kicker">YOUR PERSONAL AI EVENT PLANNING TEAM</div><h1>Plan the event.<br>We'll help with the details.</h1><p>Choose your event type, share a few details and get a tailored event plan with relevant venue discovery. Ask the AI assistant questions whenever you need.</p></div></section>
+<main class="wrap section">
+<section id="choose"><div class="head"><div class="kicker">STEP 1 · CHOOSE YOUR EXPERIENCE</div><h2>What are you planning?</h2><p>We'll adapt the planning questions and suggestions to your event.</p></div>
+<div class="cards">
+<article class="card" onclick="choose('Family & Personal',this)"><div class="art">🎉</div><div class="copy"><h3>Family & Personal</h3><p>Birthdays, weddings, anniversaries and family gatherings.</p><b>Warm & easy planning →</b></div></article>
+<article class="card" onclick="choose('College & Youth',this)"><div class="art">🎓</div><div class="copy"><h3>College & Youth</h3><p>College fests, hackathons, workshops and competitions.</p><b>Creative & energetic →</b></div></article>
+<article class="card" onclick="choose('Business & Corporate',this)"><div class="art">🏢</div><div class="copy"><h3>Business & Corporate</h3><p>Conferences, seminars, launches and networking.</p><b>Professional planning →</b></div></article>
+<article class="card" onclick="choose('Custom Event',this)"><div class="art">✨</div><div class="copy"><h3>Custom Event</h3><p>Any other event, with an adaptable planning style.</p><b>Make it your own →</b></div></article>
+</div></section>
+<section id="details" class="hidden" style="padding-top:25px"><div class="panel"><div class="kicker">STEP 2 · EVENT DETAILS</div><h2 id="formTitle">Tell us about your event</h2><p class="muted">These details help us build a useful plan and find relevant venue options.</p>
+<form id="eventForm" onsubmit="generate(event)"><div class="grid">
+<div class="field"><label>Event name *</label><input id="event_name" required maxlength="120" placeholder="e.g. Birthday celebration"></div>
+<div class="field"><label>Event type *</label><input id="event_type" required maxlength="100" placeholder="e.g. Birthday party"></div>
+<div class="field"><label>Event date *</label><input id="event_date" type="date" required></div>
+<div class="field"><label>City *</label><input id="city" required placeholder="e.g. Pune"></div>
+<div class="field"><label>Preferred area</label><input id="preferred_area" placeholder="e.g. Baner"></div>
+<div class="field"><label>Expected guests *</label><input id="guests" type="number" min="1" max="100000" required placeholder="e.g. 150"></div>
+<div class="field"><label>Total budget (₹) *</label><input id="budget" type="number" min="1" required placeholder="e.g. 75000"></div>
+<div class="field"><label>Venue preference</label><select id="venue_type"><option>No preference</option><option>Hotel / banquet hall</option><option>Outdoor lawn / garden</option><option>College / campus</option><option>Conference centre</option><option>Restaurant / cafe</option><option>At home / private property</option></select></div>
+<div class="field"><label>Event duration</label><select id="duration"><option>Half day</option><option>Full day</option><option>Evening</option><option>Multiple days</option></select></div>
+<div class="field"><label>Planning preferences</label><select id="planning_preferences"><option>Balanced quality and budget</option><option>Budget-friendly</option><option>Premium experience</option><option>Simple and practical</option></select></div>
+<div class="field wide"><label>Special requirements / must-haves</label><textarea id="special_requirements" rows="3" maxlength="2000" placeholder="e.g. vegetarian food, stage, projector, accessibility, music..."></textarea></div>
+</div><div class="note">Venue suggestions are not confirmed bookings. Live listings do not verify capacity, availability on your date or event prices.</div>
+<div class="actions"><button type="button" class="btn outline" onclick="back()">← Change event type</button><button class="btn primary" id="planButton">Create my event plan →</button></div><div id="formStatus" class="status"></div></form></div></section>
+<section id="results" class="hidden" style="padding-top:25px"><div class="panel"><div class="kicker">STEP 3 · YOUR RECOMMENDATIONS</div><h2 id="resultTitle">Your event plan</h2><p id="meta" class="muted"></p><div id="modeNotice" class="note"></div>
+<div class="results"><div><h3>Event strategy</h3><div id="overview" class="item"></div><h3>Budget allocation</h3><div id="budgetList" class="item"></div><h3>Event schedule</h3><div id="scheduleList"></div></div>
+<div><h3>Venue discovery</h3><div id="venueList"></div><h3>Theme & decoration</h3><div id="themeList"></div><h3>Food & catering</h3><div id="foodList"></div><h3>Activities</h3><div id="activityList"></div></div></div>
+<div class="results"><div><h3>Planning checklist</h3><div id="checklist"></div></div><div><h3>Review by the three agents</h3><div id="agents"></div><h3>Planning notes</h3><div id="notes"></div></div></div>
+<div class="actions"><button class="btn outline" onclick="edit()">Edit event details</button><button class="btn primary" onclick="openChat()">Ask a question about my plan →</button></div></div></section>
+<section id="chatSection" class="hidden" style="padding-top:25px"><div class="panel"><div class="kicker">OPTIONAL · ASK EVENTLY</div><h2>What would you like to know?</h2><p class="muted">Ask a question or request a proposed change. Your event details are included automatically.</p><div class="chat"><div class="chathead">✦ Evently AI Assistant</div><div id="messages" class="messages"><div class="bubble ai">Hi! Ask me about venues, budgets, schedules, themes or any detail of your event.</div></div><form class="chatform" onsubmit="sendChat(event)"><input id="chatInput" required maxlength="2000" placeholder="Ask a question or request a change..."><button class="btn primary">Send</button></form></div><p class="small">The assistant can suggest changes but this prototype does not save plans to an account or book services.</p></div></section>
+<p id="how" class="small" style="text-align:center;margin-top:30px">Choose event → Share details → Get recommendations → Ask questions when needed.</p></main>
+<button class="floating" onclick="openChat()">✦ Ask Evently</button>
+<script>
+let category='',eventData=null,currentPlan=null,history=[];
+const $=id=>document.getElementById(id);
+function choose(c,el){category=c;document.querySelectorAll('.card').forEach(x=>x.classList.remove('active'));el.classList.add('active');$('formTitle').textContent='Let’s plan your '+c.toLowerCase()+' event';$('details').classList.remove('hidden');$('results').classList.add('hidden');$('chatSection').classList.add('hidden');$('details').scrollIntoView({behavior:'smooth'});}
+function back(){$('details').classList.add('hidden');$('choose').scrollIntoView({behavior:'smooth'});}
+function readEvent(){return {category,event_name:$('event_name').value.trim(),event_type:$('event_type').value.trim(),event_date:$('event_date').value,city:$('city').value.trim(),preferred_area:$('preferred_area').value.trim()||null,guests:Number($('guests').value),budget:Number($('budget').value),currency:'INR',venue_type:$('venue_type').value,duration:$('duration').value,planning_preferences:$('planning_preferences').value,special_requirements:$('special_requirements').value.trim()};}
+async function generate(e){e.preventDefault();if(!category){alert('Please choose an event category first.');return;}eventData=readEvent();$('planButton').disabled=true;$('formStatus').textContent='Evently is preparing your plan...';
+try{const r=await fetch('/api/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(eventData)});const body=await r.json();if(!r.ok)throw new Error(body.detail||'Could not create plan.');currentPlan=body.plan;history=[];renderPlan();$('results').classList.remove('hidden');$('chatSection').classList.add('hidden');$('results').scrollIntoView({behavior:'smooth'});$('formStatus').textContent='';}
+catch(err){$('formStatus').textContent=err.message;}finally{$('planButton').disabled=false;}}
+function addItems(id,items,formatter){const el=$(id);el.innerHTML='';(items||[]).forEach(item=>{const box=document.createElement('div');box.className='item';box.innerHTML=formatter(item);el.appendChild(box);});if(!items||!items.length)el.textContent='No items available.';}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderPlan(){const p=currentPlan;$('resultTitle').textContent=eventData.event_name;$('meta').textContent=`${eventData.category} · ${eventData.event_date} · ${eventData.city} · ${eventData.guests.toLocaleString('en-IN')} guests`;$('modeNotice').textContent=`${p.mode==='live_ai'?'AI-assisted plan':'DEMO MODE'} — ${p.notice||''}`;
+$('overview').textContent=p.event_overview||'Event overview unavailable.';
+addItems('budgetList',p.budget_breakdown,x=>`<div class="budget-row"><b>${safe(x.category)} (${safe(x.percentage)}%)</b><b>₹${Number(x.amount).toLocaleString('en-IN')}</b></div><p class="muted">${safe(x.note)}</p>`);
+addItems('scheduleList',p.schedule,x=>`<h4>${safe(x.time||'')}</h4><p>${safe(x.activity||x)}</p>`);
+addItems('venueList',p.venues,x=>`<h4>${safe(x.name)}</h4><p>${safe(x.address||'Address not provided')}</p><p>${x.rating?'Rating: '+safe(x.rating)+' ('+safe(x.user_ratings_total||0)+' reviews)':''}</p>${x.maps_url?`<p><a href="${safe(x.maps_url)}" target="_blank" rel="noopener">Open map listing</a></p>`:''}<p class="muted">${safe(x.verification_note||'Listing only; verify directly.')}</p>`);
+if(!(p.venues||[]).length)addItems('venueList',[p.places_mode==='live'?'No venue listings were returned by Places.':'Live venue search is not configured.'],x=>`<p>${safe(x)}</p>`);
+for(const [id,key] of [['themeList','theme_and_decor'],['foodList','food_and_catering'],['activityList','activities'],['notes','planning_notes']])addItems(id,p[key],x=>`<p>${safe(typeof x==='string'?x:JSON.stringify(x))}</p>`);
+addItems('checklist',p.checklist,x=>`<p>${safe(x.task||x)} ${x.done?'✓':''}</p>`);
+addItems('agents',p.agents,x=>`<h4>${safe(x.name)} <span class="tag">${safe(x.status)}</span></h4><p>${safe(x.summary)}</p>`);
+}
+function edit(){$('details').classList.remove('hidden');$('results').classList.add('hidden');$('details').scrollIntoView({behavior:'smooth'});}
+function openChat(){if(!eventData){$('details').classList.remove('hidden');$('details').scrollIntoView({behavior:'smooth'});$('formStatus').textContent='Enter your event details and create a plan before starting contextual chat.';return;}$('chatSection').classList.remove('hidden');$('chatSection').scrollIntoView({behavior:'smooth'});$('chatInput').focus();}
+function addBubble(text,kind){const b=document.createElement('div');b.className='bubble '+kind;b.textContent=text;$('messages').appendChild(b);$('messages').scrollTop=$('messages').scrollHeight;}
+async function sendChat(e){e.preventDefault();const input=$('chatInput'),message=input.value.trim();if(!message||!eventData)return;addBubble(message,'user');input.value='';addBubble('Thinking...','ai');const placeholder=$('messages').lastElementChild;
+try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:eventData,plan:currentPlan,message,conversation_history:history})});const body=await r.json();if(!r.ok)throw new Error(body.detail||'Chat request failed.');placeholder.textContent=body.reply;history.push({role:'user',content:message},{role:'assistant',content:body.reply});history=history.slice(-20);}
+catch(err){placeholder.textContent='Sorry, I could not reach the assistant: '+err.message;}}
+</script></body></html>
